@@ -126,13 +126,14 @@ static void exposicaoTelescopio()
     int i;
     glPushMatrix();
         glTranslatef(7.0f, 0.0f, -4.0f);
+	glScalef(1.6f, 1.6f, 1.6f);
 
         material(0.2f, 0.2f, 0.2f, 0.3f, 20.0f);
         for (i = 0; i < 3; i++)
         {
             glPushMatrix();
                 glRotatef(i * 120.0f, 0, 1, 0);
-                glTranslatef(0.4f, 0.8f, 0.0f);
+                glTranslatef(0.40f, 0.8f, 0.0f);
                 glRotatef(15.0f, 0, 0, 1);
                 glScalef(0.08f, 1.7f, 0.08f);
                 glutSolidCube(1.0);
@@ -144,7 +145,7 @@ static void exposicaoTelescopio()
         glRotatef(-45.0f, 1, 0, 0);
         glTranslatef(0.0f, 0.0f, -0.9f);
         material(0.1f, 0.2f, 0.6f, 0.8f, 70.0f);
-        gluCylinder(quad, 0.2, 0.25, 1.8, 24, 1);
+        gluCylinder(quad, 0.2, 0.25, 1.8, 24, 4);
     glPopMatrix();
 }
 
