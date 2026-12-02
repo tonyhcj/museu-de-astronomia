@@ -15,6 +15,7 @@ void teclado(unsigned char k, int x, int y)
         case 's': movimentaCamera(-0.3f, 0); break;
         case 'a': movimentaCamera(0, -0.3f); break;
         case 'd': movimentaCamera(0,  0.3f); break;
+        case 'f': alteraShading();           break;
         case 'p': alternaProjecao();         break;
         case 'l': alternaLuz();              break;
         case 'k': alternaSol();              break;

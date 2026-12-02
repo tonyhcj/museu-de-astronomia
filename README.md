@@ -41,6 +41,10 @@ Os pedestais são cubos unitários escalados com `glScalef`.
 | `←` / `→` | Girar a câmera horizontalmente |
 | `↑` / `↓` | Olhar para cima / para baixo |
 | `P` | Alterar o tipo de projeção |
+| `F` | Alterar o tipo de shading |
+| `K` | Ligar/desligar a luz do Sol |
+| `L` | Ligar/desligar a luz ambiente |
+| `ESPAÇO` | Iniciar/interromper animação |
 | `ESC` | Sair do programa |
 
 ## Pré-requisitos e Compilação (Linux)

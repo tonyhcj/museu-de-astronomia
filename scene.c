@@ -3,10 +3,23 @@
 
 static GLUquadric* quad;
 
+static int   shading   = 1;
 static int   luzLigada   = 1;
 static int   solLigado  = 1;
 static int   animando    = 1;
 static float anguloOrbita = 0.0f;
+
+void aplicaShading()
+{
+    glShadeModel(shading ? GL_SMOOTH : GL_FLAT);
+    gluQuadricNormals(quad, shading ? GLU_SMOOTH : GLU_FLAT);
+}
+
+void alteraShading()
+{
+    shading = !shading;
+    aplicaShading();
+}
 
 void alternaLuz()
 {
@@ -188,7 +201,7 @@ void configuraIluminacao()
     GLfloat difusa[]    = { 0.58f, 0.58f, 0.58f, 1.0f };
     GLfloat especular[] = { 0.80f, 0.80f, 0.80f, 1.0f };
     GLfloat posicao[]   = { 0.0f, 7.0f, 4.0f, 1.0f };
-    GLfloat sol[]   = {0.0f, 3.2f, 0.0f, 1.0f };
+    GLfloat sol[]   = {0.0f, 3.2f, -4.0f, 1.0f };
 
     glEnable(GL_LIGHTING);
     if (luzLigada) glEnable(GL_LIGHT0);
@@ -222,6 +235,5 @@ void desenhaCena()
 void inicializaCena()
 {
     quad = gluNewQuadric();
-    gluQuadricNormals(quad, GLU_SMOOTH);
-    glShadeModel(GL_SMOOTH);
+    aplicaShading();
 }
