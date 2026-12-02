@@ -4,12 +4,17 @@
 static GLUquadric* quad;
 
 static int   luzLigada   = 1;
+static int   solLigado  = 1;
 static int   animando    = 1;
 static float anguloOrbita = 0.0f;
 
 void alternaLuz()
 {
     luzLigada = !luzLigada;
+}
+
+void alternaSol(){
+   solLigado = !solLigado;
 }
 
 void alternaAnimacao()
@@ -21,7 +26,6 @@ void atualizaAnimacao()
 {
     if (!animando) return;
     anguloOrbita += 1.0f;
-    if (anguloOrbita >= 360.0f) anguloOrbita -= 360.0f;
 }
 
 static void material(float r, float g, float b, float spec, float brilho)
@@ -75,6 +79,31 @@ void desenhaAmbiente()
     superficie( 12,0,-8,   0,0,16,  0,8,0,  -1,0,0, 16,8);
 }
 
+static void planetas(){
+
+        glPushMatrix();
+            glRotatef(anguloOrbita * 4.15f, 0, 1, 0);
+            glTranslatef(1.5f, 0.0f, 0.0f);
+            material(0.9f, 0.4f, 0.1f, 0.9f, 80.0f);
+            glutSolidSphere(0.2, 24, 12);
+        glPopMatrix();
+
+        glPushMatrix();
+            glRotatef(anguloOrbita * 1.63f, 0, 1, 0);
+            glTranslatef(2.2f, 0.0f, 0.0f);
+            material(0.1f, 0.9f, 0.4f, 0.9f, 80.0f);
+            glutSolidSphere(0.28, 24, 12);
+        glPopMatrix();
+
+        glPushMatrix();
+            glRotatef(anguloOrbita, 0, 1, 0);
+            glTranslatef(2.9f, 0.0f, 0.0f);
+            material(0.1f, 0.4f, 0.9f, 0.9f, 80.0f);
+            glutSolidSphere(0.3, 24, 12);
+        glPopMatrix();
+}
+
+
 static void exposicaoSistemaSolar()
 {
     GLfloat emissaoSol[] = { 1.0f, 0.8f, 0.1f, 1.0f };
@@ -91,15 +120,11 @@ static void exposicaoSistemaSolar()
             glutSolidSphere(0.8, 32, 16);
             glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, semEmissao);
         glPopMatrix();
-
-        glPushMatrix();
-            glRotatef(anguloOrbita, 0, 1, 0);
-            glTranslatef(2.2f, 0.0f, 0.0f);
-            material(0.1f, 0.4f, 0.9f, 0.9f, 80.0f);
-            glutSolidSphere(0.3, 24, 12);
-        glPopMatrix();
+	planetas();
     glPopMatrix();
 }
+
+
 
 static void exposicaoSaturno()
 {
@@ -118,6 +143,7 @@ static void exposicaoSaturno()
             material(0.7f, 0.6f, 0.5f, 0.1f, 5.0f);
             glutSolidTorus(0.25, 1.5, 16, 48);
         glPopMatrix();
+
     glPopMatrix();
 }
 
@@ -162,14 +188,25 @@ void configuraIluminacao()
     GLfloat difusa[]    = { 0.58f, 0.58f, 0.58f, 1.0f };
     GLfloat especular[] = { 0.80f, 0.80f, 0.80f, 1.0f };
     GLfloat posicao[]   = { 0.0f, 7.0f, 4.0f, 1.0f };
+    GLfloat sol[]   = {0.0f, 3.2f, 0.0f, 1.0f };
 
     glEnable(GL_LIGHTING);
     if (luzLigada) glEnable(GL_LIGHT0);
     else           glDisable(GL_LIGHT0);
+
+    if (solLigado) glEnable(GL_LIGHT1);
+    else           glDisable(GL_LIGHT1);
+
     glLightfv(GL_LIGHT0, GL_AMBIENT,  ambiente);
     glLightfv(GL_LIGHT0, GL_DIFFUSE,  difusa);
     glLightfv(GL_LIGHT0, GL_SPECULAR, especular);
     glLightfv(GL_LIGHT0, GL_POSITION, posicao);
+
+
+    glLightfv(GL_LIGHT1, GL_AMBIENT,  ambiente);
+    glLightfv(GL_LIGHT1, GL_DIFFUSE,  difusa);
+    glLightfv(GL_LIGHT1, GL_SPECULAR, especular);
+    glLightfv(GL_LIGHT1, GL_POSITION, sol);
 }
 
 void desenhaCena()
